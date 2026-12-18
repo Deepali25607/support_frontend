@@ -1,6 +1,10 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Zap, Mail, Phone, MapPin, Code2, Briefcase, Send, Check } from 'lucide-react';
+import { Zap, Mail, Phone, MapPin, Briefcase, Check, Camera, PlayCircle, Users } from 'lucide-react';
+import { company } from '../data/company.js';
+import { serviceCategories } from '../data/services.js';
+import { locations as cityPages } from '../data/locations.js';
+import { track } from '../lib/tracking.js';
 import { api } from '../lib/api.js';
 import { useTheme } from '../context/ThemeContext.jsx';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
@@ -49,19 +53,19 @@ export default function Footer() {
               <span className="mono">{theme.brandTagline}</span>
             </div>
           </div>
-          <p>Building the next generation of business software — ERPs, SaaS platforms and bespoke applications, designed for the future.</p>
+          <p><strong>{company.legalName}</strong> — affordable custom software, ERP, CRM, websites, mobile apps and AI automation for businesses in Ballia, Kolkata, Delhi NCR and across India.</p>
           <NewsletterForm />
         </div>
 
         <div>
-          <h4 className="footer__title">Products</h4>
+          <h4 className="footer__title">Services</h4>
           <ul>
-            <li><Link to="/products/school-erp">NovaScholar ERP</Link></li>
-            <li><Link to="/products/apartment-erp">Habitat ERP</Link></li>
-            <li><Link to="/products/ecommerce">Pulse Commerce</Link></li>
-            <li><Link to="/products/crm">Orbit CRM</Link></li>
-            <li><Link to="/products/billing-pos">Flux POS</Link></li>
-            <li><Link to="/products/hospital">CareGrid HMS</Link></li>
+            {serviceCategories.map((c) => <li key={c.slug}><Link to={`/services/${c.slug}`}>{c.name}</Link></li>)}
+            <li><Link to="/products">Ready-made Products</Link></li>
+          </ul>
+          <h4 className="footer__title" style={{ marginTop: '1.25rem' }}>Locations</h4>
+          <ul>
+            {cityPages.map((l) => <li key={l.slug}><Link to={l.path}>Software Company in {l.city}</Link></li>)}
           </ul>
         </div>
 
@@ -72,7 +76,8 @@ export default function Footer() {
             <li><Link to="/pricing">Pricing</Link></li>
             <li><Link to="/portfolio">Portfolio</Link></li>
             <li><Link to="/docs">Docs</Link></li>
-            <li><Link to="/blog">Journal</Link></li>
+            <li><Link to="/guides">Guides</Link></li>
+            <li><Link to="/blog">Blog</Link></li>
             <li><Link to="/custom">Custom Build</Link></li>
             <li><Link to="/demo">Book Demo</Link></li>
             <li><Link to="/contact">Contact</Link></li>
@@ -82,22 +87,25 @@ export default function Footer() {
         <div>
           <h4 className="footer__title">Connect</h4>
           <ul className="footer__contact">
-            <li><Mail size={14} /> <a href={`mailto:${supportEmail}`}>{supportEmail}</a></li>
-            <li><Phone size={14} /> <a href={`tel:${(supportPhone || '').replace(/\s+/g, '')}`}>{supportPhone}</a></li>
+            {supportEmail && <li><Mail size={14} /> <a href={`mailto:${supportEmail}`}>{supportEmail}</a></li>}
+            {supportPhone && <li><Phone size={14} /> <a href={`tel:${supportPhone.replace(/\s+/g, '')}`} onClick={() => track('call_click', { location: 'footer' })}>{supportPhone}</a></li>}
             {locationLine && <li><MapPin size={14} /> {locationLine}</li>}
           </ul>
-          <div className="footer__social">
-            <a href="#" aria-label="GitHub"><Code2 size={16} /></a>
-            <a href="#" aria-label="LinkedIn"><Briefcase size={16} /></a>
-            <a href="#" aria-label="Twitter"><Send size={16} /></a>
-          </div>
+          {Object.values(company.social).some(Boolean) && (
+            <div className="footer__social">
+              {company.social.linkedin && <a href={company.social.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><Briefcase size={16} /></a>}
+              {company.social.facebook && <a href={company.social.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><Users size={16} /></a>}
+              {company.social.instagram && <a href={company.social.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><Camera size={16} /></a>}
+              {company.social.youtube && <a href={company.social.youtube} target="_blank" rel="noopener noreferrer" aria-label="YouTube"><PlayCircle size={16} /></a>}
+            </div>
+          )}
         </div>
       </div>
 
       <div className="footer__bottom container">
-        <span className="mono">© {new Date().getFullYear()} NEXUS Software Lab · All rights reserved</span>
+        <span className="mono">© {new Date().getFullYear()} {company.legalName} · All rights reserved</span>
         <span className="footer__legal">
-          <a href="#">Privacy</a> · <a href="#">Terms</a> · <a href="#">Security</a>
+          <Link to="/privacy">Privacy Policy</Link>
         </span>
       </div>
     </footer>

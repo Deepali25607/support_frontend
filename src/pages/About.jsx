@@ -7,16 +7,14 @@ import './About.css';
 const values = [
   { icon: Target, title: 'Outcomes over output', text: 'We ship software our customers love using — measured by impact, not lines of code.' },
   { icon: Heart, title: 'Customer obsession', text: 'Every roadmap decision starts with a real conversation with a real user. We listen, then build.' },
-  { icon: Globe, title: 'Built for the world', text: 'Multi-lingual, multi-currency, multi-timezone. Our products work where your business does.' },
+  { icon: Globe, title: 'Affordable for real businesses', text: 'Priced for startups, MSMEs and local businesses — not just large enterprises. Transparent quotes, no hidden charges.' },
   { icon: Award, title: 'Engineering craft', text: 'Clean code, modern architectures, deep test coverage. Excellence is non-negotiable.' },
 ];
 
+// Keep this list factual — add milestones only as they actually happen.
 const milestones = [
-  { year: '2019', title: 'Founded', desc: 'Three engineers, one whiteboard, infinite ambition.' },
-  { year: '2021', title: 'First ERP launched', desc: 'NovaScholar shipped to 20 schools in 6 months.' },
-  { year: '2023', title: 'SaaS platform', desc: 'Unified our products on a multi-tenant SaaS backbone.' },
-  { year: '2025', title: 'AI-native rebuild', desc: 'Every product now ships with AI workflows out of the box.' },
-  { year: '2026', title: 'Global expansion', desc: 'Singapore and Dubai offices. 120+ enterprise customers.' },
+  { year: 'Dec 2026', title: 'Incorporated', desc: 'NEXUSSOFTLAB PRIVATE LIMITED registered on 7 December 2026 to make custom software affordable for Indian businesses.' },
+  { year: '2027', title: 'Focus regions', desc: 'Serving businesses in Ballia, Kolkata and Delhi NCR, and clients across India remotely.' },
 ];
 
 export default function About() {
@@ -26,19 +24,19 @@ export default function About() {
         <div className="container">
           <Reveal>
             <div className="page-head about-head">
-              <span className="eyebrow">// About NEXUS</span>
-              <h1>We build the <span className="gradient-text">software</span> that runs tomorrow's businesses.</h1>
-              <p className="page-head__lead">NEXUS is a software product studio that designs, engineers and operates next-generation business platforms. Our mission is to make world-class software accessible to every operator — from a single-school principal to a multi-hospital CEO.</p>
+              <span className="eyebrow">// About NEXUSSOFTLAB</span>
+              <h1>Custom software that <span className="gradient-text">every business can afford</span>.</h1>
+              <p className="page-head__lead">NEXUSSOFTLAB PRIVATE LIMITED is an Indian IT services and software development company. We build ERP, CRM, billing, inventory, websites, mobile apps and AI automation for businesses that cannot justify expensive enterprise software or large agencies — from a single shop in Ballia to a growing distributor in Kolkata or a startup in Noida.</p>
             </div>
           </Reveal>
 
           <Reveal delay={0.1}>
             <div className="about-stats glass">
               {[
-                { v: 120, suffix: '+', l: 'Enterprise Clients' },
-                { v: 42, suffix: '', l: 'Cities Served' },
-                { v: 8, suffix: '', l: 'Flagship Products' },
-                { v: 99.9, suffix: '%', l: 'Uptime SLA' },
+                { v: 13, suffix: '+', l: 'Business Software Types' },
+                { v: 3, suffix: '', l: 'Focus Regions' },
+                { v: 4, suffix: '', l: 'Service Categories' },
+                { v: 0, suffix: '', l: 'Hidden Charges' },
               ].map((s) => (
                 <div key={s.l} className="about-stat">
                   <span className="about-stat__v"><Counter to={s.v} suffix={s.suffix} /></span>
@@ -106,7 +104,7 @@ export default function About() {
               <div className="cta__copy">
                 <span className="eyebrow">// Build with us</span>
                 <h2>Want to see how we'd solve <span className="gradient-text">your</span> problem?</h2>
-                <p>Book a 30-minute discovery call. We'll walk you through the platform, demo the relevant product, and sketch a solution tailored to your business.</p>
+                <p>Book a free 30-minute requirement discussion. We'll understand your process, suggest the simplest solution and send a fixed written quote.</p>
               </div>
               <div className="cta__actions">
                 <Link to="/demo" className="btn btn--primary btn--lg">Book a Demo <ArrowRight size={18} /></Link>

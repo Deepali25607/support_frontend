@@ -3,11 +3,14 @@ import { motion } from 'framer-motion';
 import Navbar from './Navbar.jsx';
 import Footer from './Footer.jsx';
 import CommandPalette from './CommandPalette.jsx';
+import RouteSeo from './RouteSeo.jsx';
+import WhatsAppButton from './WhatsAppButton.jsx';
 
 export default function Layout() {
   const location = useLocation();
   return (
     <>
+      <RouteSeo />
       <Navbar />
       <main style={{ flex: 1, position: 'relative' }}>
         {/* Keyed on the path so each route change remounts and plays the
@@ -28,6 +31,7 @@ export default function Layout() {
       </main>
       <Footer />
       <CommandPalette />
+      <WhatsAppButton />
     </>
   );
 }

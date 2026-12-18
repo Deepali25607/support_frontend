@@ -6,6 +6,8 @@ import Reveal from '../components/Reveal.jsx';
 import { faqs as fallbackFaqs } from '../data/products.js';
 import { useProducts } from '../context/ProductsContext.jsx';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
+import Seo from '../components/Seo.jsx';
+import { graph, organizationLd, breadcrumbLd, softwareAppLd, productTitle, clipDescription } from '../data/seo.js';
 import './ProductDetail.css';
 
 const tabs = [
@@ -37,6 +39,12 @@ export default function ProductDetail() {
 
   return (
     <>
+      <Seo
+        path={`/products/${id}`}
+        title={productTitle(product)}
+        description={clipDescription(product.description || product.tagline)}
+        jsonLd={graph(organizationLd(), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Products', path: '/products' }, { name: product.name, path: `/products/${id}` }]), softwareAppLd(product, `/products/${id}`))}
+      />
       {/* HERO */}
       <section className="pd-hero" style={{ '--accent': product.accent }}>
         <div className="pd-hero__bg" aria-hidden="true">

@@ -4,6 +4,8 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Clock, BookOpen, Hash } from 'lucide-react';
 import { api } from '../lib/api.js';
 import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
+import { graph, organizationLd, breadcrumbLd, docLd, docTitle, clipDescription } from '../data/seo.js';
 import './Docs.css';
 
 export default function DocsArticle() {
@@ -35,6 +37,13 @@ export default function DocsArticle() {
 
   return (
     <article className="docs-article">
+      <Seo
+        path={`/docs/${slug}`}
+        type="article"
+        title={docTitle(article)}
+        description={clipDescription(article.body)}
+        jsonLd={graph(organizationLd(), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Docs', path: '/docs' }, { name: article.title, path: `/docs/${slug}` }]), docLd(article, `/docs/${slug}`))}
+      />
       <div className="container docs-article__wrap">
         <aside className="docs-aside glass">
           <Link to="/docs" className="bp__back"><ArrowLeft size={14} /> All docs</Link>

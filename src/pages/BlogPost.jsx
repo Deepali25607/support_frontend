@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import { Clock, ArrowLeft, ArrowRight, Share2, Bookmark } from 'lucide-react';
 import { api } from '../lib/api.js';
 import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
+import { graph, organizationLd, breadcrumbLd, articleLd, clipDescription } from '../data/seo.js';
+import { company } from '../data/company.js';
 import './Blog.css';
 
 export default function BlogPost() {
@@ -38,8 +41,18 @@ export default function BlogPost() {
 
   const paragraphs = post.body.split(/\n{2,}/);
 
+  const path = `/blog/${slug}`;
+  const published = post.publishedAt || post.createdAt;
   return (
     <article className="bp">
+      <Seo
+        path={path}
+        type="article"
+        title={`${post.title} | ${company.brandName}`}
+        description={clipDescription(post.excerpt || post.body)}
+        jsonLd={graph(organizationLd(), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog' }, { name: post.title, path }]),
+          articleLd({ title: post.title, metaDescription: clipDescription(post.excerpt || ''), published, updated: post.updatedAt || published }, path))}
+      />
       <header className="bp__hero" style={{ '--accent': post.cover }}>
         <div className="bp__hero-bg" aria-hidden="true">
           <div className="bp__hero-orb" />

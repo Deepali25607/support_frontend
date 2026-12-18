@@ -6,6 +6,7 @@ import { ThemeProvider } from './context/ThemeContext.jsx';
 import { ProductsProvider } from './context/ProductsContext.jsx';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
+import { locations } from './data/locations.js';
 
 // Public pages — eager (small + needed on landing)
 import Home from './pages/Home.jsx';
@@ -25,6 +26,10 @@ const BlogPost = lazy(() => import('./pages/BlogPost.jsx'));
 const Portfolio = lazy(() => import('./pages/Portfolio.jsx'));
 const CaseStudy = lazy(() => import('./pages/CaseStudy.jsx'));
 const Docs = lazy(() => import('./pages/Docs.jsx'));
+const Services = lazy(() => import('./pages/Services.jsx'));
+const Guides = lazy(() => import('./pages/Guides.jsx'));
+const LocationPage = lazy(() => import('./pages/LocationPage.jsx'));
+const Privacy = lazy(() => import('./pages/Privacy.jsx'));
 const DocsArticle = lazy(() => import('./pages/DocsArticle.jsx'));
 
 // Customer portal — lazy bundle
@@ -88,6 +93,14 @@ export default function App() {
                 <Route path="portfolio/:slug" element={<CaseStudy />} />
                 <Route path="docs" element={<Docs />} />
                 <Route path="docs/:slug" element={<DocsArticle />} />
+                <Route path="services" element={<Services />} />
+                <Route path="services/:slug" element={<Services />} />
+                <Route path="guides" element={<Guides />} />
+                <Route path="guides/:slug" element={<Guides />} />
+                <Route path="privacy" element={<Privacy />} />
+                {locations.map((l) => (
+                  <Route key={l.slug} path={l.path.slice(1)} element={<LocationPage slug={l.slug} />} />
+                ))}
                 <Route path="login" element={<Login />} />
                 <Route path="signup" element={<Signup />} />
 

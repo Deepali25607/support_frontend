@@ -4,7 +4,10 @@ import { motion } from 'framer-motion';
 import { Check, ArrowRight } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
 import { useProducts } from '../context/ProductsContext.jsx';
+import { packages, pricingNotes, packagePriceLabel } from '../data/packages.js';
+import { track } from '../lib/tracking.js';
 import './Pricing.css';
+import './Marketing.css';
 
 export default function Pricing() {
   const { products } = useProducts();
@@ -17,7 +20,36 @@ export default function Pricing() {
           <Reveal>
             <div className="page-head">
               <span className="eyebrow">// Pricing</span>
-              <h1>Pricing that <span className="gradient-text">scales with you</span></h1>
+              <h1>Affordable custom software, <span className="gradient-text">transparent pricing</span></h1>
+              <p className="page-head__lead">Enterprise-level solutions without enterprise-level costs. Pay only for the features your business needs — with a fixed written quote and milestone payments.</p>
+            </div>
+          </Reveal>
+
+          <div className="pkg-grid">
+            {packages.map((p) => (
+              <div key={p.id} className={`pkg glass ${p.featured ? 'is-featured' : ''}`}>
+                {p.featured && <span className="pkg__badge">Most chosen</span>}
+                <h2 style={{ fontSize: '1.4rem' }}>{p.name}</h2>
+                <span className="pkg__for">{p.for}</span>
+                <span className="pkg__price">{packagePriceLabel(p)}</span>
+                <span className="pkg__time">Typical timeline: {p.timeline}</span>
+                <ul>{p.examples.map((x) => <li key={x}>{x}</li>)}</ul>
+                <Link to={`/contact?package=${p.id}`} className={`btn ${p.featured ? 'btn--primary' : 'btn--ghost'} btn--block`} onClick={() => track('pricing_cta_click', { package: p.id })}>
+                  Get a free estimate <ArrowRight size={14} />
+                </Link>
+              </div>
+            ))}
+          </div>
+          <div className="pkg-notes glass">
+            <strong>How our pricing works</strong>
+            <ul>{pricingNotes.map((n) => <li key={n}>{n}</li>)}</ul>
+            <p style={{ marginTop: '0.75rem', fontSize: '0.9rem' }}>Price ranges are indicative. Read our guide: <Link to="/guides/custom-software-development-cost-india">How much does custom software cost in India?</Link></p>
+          </div>
+
+          <Reveal>
+            <div className="page-head" style={{ paddingTop: '5rem' }}>
+              <span className="eyebrow">// Ready-made products</span>
+              <h2>Prefer a ready product? <span className="gradient-text">Subscribe & customise</span></h2>
               <p className="page-head__lead">Start with a 14-day free trial, no credit card required. Yearly plans get 20% off — switch any time.</p>
             </div>
           </Reveal>

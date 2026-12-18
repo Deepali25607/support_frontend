@@ -2,7 +2,9 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, MessageSquare, Send, Check, Headphones, Building2, Code2 } from 'lucide-react';
 import Reveal from '../components/Reveal.jsx';
+import { useSearchParams } from 'react-router-dom';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
+import { getAttribution, track } from '../lib/tracking.js';
 import './Contact.css';
 
 const inquiryTypes = [
@@ -14,6 +16,8 @@ const inquiryTypes = [
 
 export default function Contact() {
   const { content } = useSiteContent();
+  const [params] = useSearchParams();
+  const pkg = params.get('package');
   const supportEmail = content['support.email'];
   const supportPhone = content['support.phone'];
   const locations = content['support.locations'];
@@ -22,7 +26,7 @@ export default function Contact() {
   const uptime = content['support.uptime'];
   const locationLine = Array.isArray(locations) && locations.length ? locations.join(' · ') : '';
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: '', type: 'sales' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: pkg ? `I'm interested in the ${pkg.charAt(0).toUpperCase()}${pkg.slice(1)} package. My requirement: ` : '', type: pkg ? 'custom' : 'sales' });
 
   const submit = async (e) => {
     e.preventDefault();
@@ -30,8 +34,9 @@ export default function Contact() {
       await fetch('/api/leads', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(form),
+        body: JSON.stringify({ ...form, package: pkg || undefined, source: 'contact-page', attribution: getAttribution() }),
       });
+      track('generate_lead', { form: 'contact-page', inquiry_type: form.type });
     } catch { /* offline-friendly */ }
     setDone(true);
   };

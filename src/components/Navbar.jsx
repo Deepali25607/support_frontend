@@ -9,11 +9,12 @@ import './Navbar.css';
 
 const navLinks = [
   { to: '/', label: 'Home' },
+  { to: '/services', label: 'Services' },
   { to: '/products', label: 'Products', mega: true },
   { to: '/pricing', label: 'Pricing' },
   { to: '/portfolio', label: 'Portfolio' },
-  { to: '/docs', label: 'Docs' },
-  { to: '/blog', label: 'Journal' },
+  { to: '/guides', label: 'Guides' },
+  { to: '/blog', label: 'Blog' },
   { to: '/custom', label: 'Custom Build' },
   { to: '/contact', label: 'Contact' },
 ];

@@ -64,12 +64,25 @@ export default function Leads() {
                 <tr key={l.id}>
                   <td>
                     <strong>{l.name}</strong>
-                    <span className="mono"><Mail size={11} /> {l.email}</span>
+                    {l.email && <span className="mono"><Mail size={11} /> {l.email}</span>}
                     {l.phone && <span className="mono"><Phone size={11} /> {l.phone}</span>}
                   </td>
                   <td>{l.company ? <><Building2 size={12} /> {l.company}</> : '—'}</td>
-                  <td><span className="mono">{l.type || 'general'}</span></td>
-                  <td className="admin-table__msg">{l.message}</td>
+                  <td>
+                    <span className="mono">{l.type || 'general'}</span>
+                    {l.city && <span className="mono" style={{ display: 'block' }}>city: {l.city}</span>}
+                    {(l.attribution?.utm_source || l.attribution?.referrer) && (
+                      <span className="mono" style={{ display: 'block' }} title={JSON.stringify(l.attribution)}>
+                        src: {l.attribution.utm_source || l.attribution.referrer}{l.attribution.utm_campaign ? ` / ${l.attribution.utm_campaign}` : ''}
+                      </span>
+                    )}
+                  </td>
+                  <td className="admin-table__msg">
+                    {(l.service || (l.budget && l.budget !== 'Not sure yet')) && (
+                      <strong style={{ display: 'block' }}>{[l.service, l.budget].filter(Boolean).join(' · ')}</strong>
+                    )}
+                    {l.message}
+                  </td>
                   <td>
                     <select className="status-select" value={l.status} onChange={(e) => update(l.id, e.target.value)}>
                       {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}

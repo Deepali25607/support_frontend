@@ -4,6 +4,9 @@ import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowRight, Sparkles, Target, Wrench, TrendingUp } from 'lucide-react';
 import { api } from '../lib/api.js';
 import Reveal from '../components/Reveal.jsx';
+import Seo from '../components/Seo.jsx';
+import { graph, organizationLd, breadcrumbLd, clipDescription } from '../data/seo.js';
+import { company } from '../data/company.js';
 import './Portfolio.css';
 
 export default function CaseStudy() {
@@ -33,6 +36,12 @@ export default function CaseStudy() {
 
   return (
     <article className="cs">
+      <Seo
+        path={`/portfolio/${slug}`}
+        title={`${cs.client} – Case Study | ${company.brandName}`}
+        description={clipDescription(cs.summary || '')}
+        jsonLd={graph(organizationLd(), breadcrumbLd([{ name: 'Home', path: '/' }, { name: 'Portfolio', path: '/portfolio' }, { name: cs.client, path: `/portfolio/${slug}` }]))}
+      />
       <header className="cs__hero" style={{ '--accent': cs.accent }}>
         <div className="cs__hero-bg" aria-hidden="true">
           <div className="cs__hero-orb" />

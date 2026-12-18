@@ -4,7 +4,12 @@ import { ArrowRight, Cpu, Sparkles, Shield, Layers, Rocket, Quote, Play } from '
 import HolographicCard from '../components/HolographicCard.jsx';
 import Reveal from '../components/Reveal.jsx';
 import Counter from '../components/Counter.jsx';
-import { stats, testimonials as fallbackTestimonials, clientLogos as fallbackLogos } from '../data/products.js';
+import { stats } from '../data/products.js';
+import { serviceCategories } from '../data/services.js';
+import { locations } from '../data/locations.js';
+import { guides } from '../data/guides.js';
+import { packages, packagePriceLabel } from '../data/packages.js';
+import './Marketing.css';
 import { useProducts } from '../context/ProductsContext.jsx';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 import './Home.css';
@@ -17,8 +22,9 @@ export default function Home() {
   const heroTitleTail = content['hero.title.tail'];
   const heroSubtitle = content['hero.subtitle'];
   const heroPills = content['hero.pills'] || [];
-  const clientLogos = content['clients.logos']?.length ? content['clients.logos'] : fallbackLogos;
-  const testimonials = content.testimonials?.length ? content.testimonials : fallbackTestimonials;
+  // Only show logos/testimonials entered in Admin → Site Content (never demo data).
+  const clientLogos = content['clients.logos'] || [];
+  const testimonials = content.testimonials || [];
   const statsData = content.stats?.length ? content.stats : stats;
 
   return (
@@ -46,12 +52,12 @@ export default function Home() {
             </h1>
             <p className="hero__sub">{heroSubtitle}</p>
             <div className="hero__cta">
-              <Link to="/products" className="btn btn--primary btn--lg">
-                <span>Explore Products</span>
+              <Link to="/contact" className="btn btn--primary btn--lg">
+                <span>Get a Free Consultation</span>
                 <ArrowRight size={18} />
               </Link>
-              <Link to="/demo" className="btn btn--ghost btn--lg">
-                <Play size={16} /> <span>Book a Live Demo</span>
+              <Link to="/services" className="btn btn--ghost btn--lg">
+                <Play size={16} /> <span>Explore Services</span>
               </Link>
             </div>
 
@@ -129,7 +135,7 @@ export default function Home() {
       </section>
 
       {/* CLIENTS MARQUEE */}
-      <section className="clients">
+      {clientLogos.length > 0 && <section className="clients">
         <div className="container">
           <Reveal>
             <p className="clients__title mono">Trusted by forward-thinking teams across industries</p>
@@ -142,6 +148,74 @@ export default function Home() {
             </div>
           </div>
         </div>
+      </section>}
+
+      {/* SERVICES */}
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section__head">
+              <span className="eyebrow">// What we build</span>
+              <h2>Software designed around <span className="gradient-text">your business</span></h2>
+              <p className="section__lead">Not the other way around. Pay only for the features you need, add more as you grow.</p>
+            </div>
+          </Reveal>
+          <div className="mk-grid">
+            {serviceCategories.map((c) => (
+              <Link key={c.slug} to={`/services/${c.slug}`} className="mk-card glass">
+                <h3>{c.name}</h3>
+                <p>{c.short}</p>
+                <span className="mk-card__link">Explore <ArrowRight size={14} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* PRICING TEASER */}
+      <section className="section section--alt">
+        <div className="container">
+          <Reveal>
+            <div className="section__head">
+              <span className="eyebrow">// Transparent pricing</span>
+              <h2>Enterprise-level solutions <span className="gradient-text">without enterprise-level costs</span></h2>
+              <p className="section__lead">Free requirement discussion, fixed written quote, milestone payments and no hidden development charges.</p>
+            </div>
+          </Reveal>
+          <div className="pkg-grid">
+            {packages.map((p) => (
+              <div key={p.id} className={`pkg glass ${p.featured ? 'is-featured' : ''}`}>
+                <h3>{p.name}</h3>
+                <span className="pkg__for">{p.for}</span>
+                <span className="pkg__price">{packagePriceLabel(p)}</span>
+                <span className="pkg__time">{p.timeline}</span>
+              </div>
+            ))}
+          </div>
+          <p style={{ textAlign: 'center', marginTop: '1.5rem' }}><Link to="/pricing" className="btn btn--ghost">See what each package includes <ArrowRight size={14} /></Link></p>
+        </div>
+      </section>
+
+      {/* LOCATIONS */}
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section__head">
+              <span className="eyebrow">// Where we work</span>
+              <h2>Serving <span className="gradient-text">Ballia, Kolkata & Delhi NCR</span></h2>
+              <p className="section__lead">And businesses across India, remotely.</p>
+            </div>
+          </Reveal>
+          <div className="mk-grid">
+            {locations.map((l) => (
+              <Link key={l.slug} to={l.path} className="mk-card glass">
+                <h3>Software development in {l.city}</h3>
+                <p>{l.popular.slice(0, 4).join(' · ')}</p>
+                <span className="mk-card__link">Learn more <ArrowRight size={14} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* FEATURED PRODUCTS */}
@@ -150,8 +224,8 @@ export default function Home() {
           <Reveal>
             <div className="section__head">
               <span className="eyebrow">// Product Suite</span>
-              <h2>One platform. <span className="gradient-text">Eight flagship products.</span></h2>
-              <p className="section__lead">From classrooms to clinics, communities to commerce — we ship production-grade software that businesses run on every day.</p>
+              <h2>Ready-to-customise <span className="gradient-text">software products</span></h2>
+              <p className="section__lead">Want to go live faster? Start from one of our ready modules and we customise it to your process — usually quicker and cheaper than building from scratch.</p>
             </div>
           </Reveal>
 
@@ -165,17 +239,17 @@ export default function Home() {
       <section className="section section--alt">
         <div className="container why">
           <Reveal>
-            <span className="eyebrow">// Why NEXUS</span>
-            <h2>Built different. <span className="gradient-text">Engineered to last.</span></h2>
+            <span className="eyebrow">// Why NexusSoftLab</span>
+            <h2>Affordable custom software. <span className="gradient-text">Built to last.</span></h2>
           </Reveal>
           <div className="why__grid">
             {[
-              { icon: Cpu, title: 'AI-Native', text: 'Every product ships with AI workflows — smart suggestions, anomaly detection, automation — baked into the core.' },
-              { icon: Shield, title: 'Enterprise Security', text: 'TLS in transit, AES-256 at rest, role-based access, MFA, audit logs and SOC2-ready controls on every plan.' },
-              { icon: Layers, title: 'Modular Architecture', text: 'Cleanly separated modules and APIs — extend, integrate or replace any layer without breaking the system.' },
-              { icon: Rocket, title: 'Cloud-Native', text: 'Containerized, autoscaling, multi-region. Deploy in our cloud or yours — same code, same speed.' },
-              { icon: Sparkles, title: 'Beautiful by Default', text: 'Interfaces your team will actually love using. Dark, accessible, responsive, lightning-fast.' },
-              { icon: Cpu, title: 'World-Class Support', text: 'Real engineers on call, a customer success manager from day one, and a public roadmap you can shape.' },
+              { icon: Sparkles, title: 'Affordable by design', text: 'Pay only for the modules you need. Start small, add features as your business grows — no paying for a bloated product.' },
+              { icon: Shield, title: 'Transparent pricing', text: 'Fixed written quote, milestone payments and third-party costs shown separately. No hidden development charges.' },
+              { icon: Layers, title: 'Built around your process', text: 'We study how your team works today — credit rules, godowns, fee structures — and build the software to match.' },
+              { icon: Cpu, title: 'AI & automation included', text: 'WhatsApp reminders, auto-reports and chatbots where they save real time — not as a gimmick.' },
+              { icon: Rocket, title: 'You own it', text: 'For custom projects you own the source code and your data. No lock-in.' },
+              { icon: Cpu, title: 'Local language support', text: 'Screens, invoices and messages in English, Hindi or Bengali, with training your staff can follow.' },
             ].map((w, i) => (
               <Reveal key={w.title} delay={i * 0.08}>
                 <div className="why__card glass">
@@ -189,8 +263,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* TESTIMONIALS */}
-      <section className="section">
+      {/* TESTIMONIALS — only real ones from Admin → Site Content */}
+      {testimonials.length > 0 && <section className="section">
         <div className="container">
           <Reveal>
             <div className="section__head">
@@ -216,6 +290,26 @@ export default function Home() {
             ))}
           </div>
         </div>
+      </section>}
+
+      {/* GUIDES */}
+      <section className="section">
+        <div className="container">
+          <Reveal>
+            <div className="section__head">
+              <span className="eyebrow">// Guides</span>
+              <h2>Researching software? <span className="gradient-text">Start here.</span></h2>
+            </div>
+          </Reveal>
+          <div className="mk-grid">
+            {guides.map((g) => (
+              <Link key={g.slug} to={`/guides/${g.slug}`} className="mk-card glass">
+                <h3>{g.title}</h3>
+                <span className="mk-card__link">Read <ArrowRight size={14} /></span>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* CTA */}
@@ -226,12 +320,12 @@ export default function Home() {
               <div className="cta__bg" aria-hidden="true" />
               <div className="cta__copy">
                 <span className="eyebrow">// Ready when you are</span>
-                <h2>Let's build the next decade of your business — together.</h2>
-                <p>Pick a flagship product, design something custom, or simply explore the platform with a guided walkthrough.</p>
+                <h2>Still managing your business manually? Let us automate it.</h2>
+                <p>Tell us how your business runs today. We'll suggest the simplest, most affordable solution and send a fixed quote — free, with no obligation.</p>
               </div>
               <div className="cta__actions">
-                <Link to="/demo" className="btn btn--primary btn--lg">Book a Live Demo <ArrowRight size={18} /></Link>
-                <Link to="/custom" className="btn btn--ghost btn--lg">Request Custom Build</Link>
+                <Link to="/contact" className="btn btn--primary btn--lg">Get a Free Estimate <ArrowRight size={18} /></Link>
+                <Link to="/demo" className="btn btn--ghost btn--lg">Book a Meeting</Link>
               </div>
             </div>
           </Reveal>
