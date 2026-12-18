@@ -66,6 +66,9 @@ function Detail({ c }) {
         <div className="mk-card glass">
           <h2 className="mk-h2" style={{ fontSize: '1.15rem', marginBottom: 0 }}>What we build</h2>
           <ul>{c.items.map((i) => <li key={i}>{i}</li>)}</ul>
+          {c.slug === 'web-ecommerce-development' && (
+            <p><Link to="/affordable-ecommerce-development">Affordable e-commerce development: live stores, features and pricing →</Link></p>
+          )}
         </div>
       </section>
 

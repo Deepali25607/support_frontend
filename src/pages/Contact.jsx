@@ -5,6 +5,8 @@ import Reveal from '../components/Reveal.jsx';
 import { useSearchParams } from 'react-router-dom';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
 import { getAttribution, track } from '../lib/tracking.js';
+import { packages } from '../data/packages.js';
+import { ecomPackages } from '../data/ecommerce.js';
 import './Contact.css';
 
 const inquiryTypes = [
@@ -18,6 +20,7 @@ export default function Contact() {
   const { content } = useSiteContent();
   const [params] = useSearchParams();
   const pkg = params.get('package');
+  const pkgName = pkg && ([...packages, ...ecomPackages.map((p) => ({ ...p, id: `ecom-${p.id}` }))].find((p) => p.id === pkg)?.name || `${pkg.charAt(0).toUpperCase()}${pkg.slice(1)}`);
   const supportEmail = content['support.email'];
   const supportPhone = content['support.phone'];
   const locations = content['support.locations'];
@@ -26,7 +29,7 @@ export default function Contact() {
   const uptime = content['support.uptime'];
   const locationLine = Array.isArray(locations) && locations.length ? locations.join(' · ') : '';
   const [done, setDone] = useState(false);
-  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: pkg ? `I'm interested in the ${pkg.charAt(0).toUpperCase()}${pkg.slice(1)} package. My requirement: ` : '', type: pkg ? 'custom' : 'sales' });
+  const [form, setForm] = useState({ name: '', email: '', phone: '', company: '', message: pkg ? `I'm interested in the ${pkgName} package. My requirement: ` : '', type: pkg ? 'custom' : 'sales' });
 
   const submit = async (e) => {
     e.preventDefault();

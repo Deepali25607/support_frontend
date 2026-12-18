@@ -6,6 +6,7 @@ import { SITE_URL, company } from './company.js';
 import { serviceCategories } from './services.js';
 import { locations } from './locations.js';
 import { guides } from './guides.js';
+import { solutionPages, industries, industryPath, ecomCaseStudies, ecomPackages, ECOM_HUB, ECOM_PRICING, ECOM_PORTFOLIO } from './ecommerce.js';
 
 export const DEFAULT_TITLE = `${company.brandName} – Affordable Custom Software Development Company in India`;
 export const DEFAULT_DESCRIPTION =
@@ -169,6 +170,96 @@ export function graph(...nodes) {
 }
 
 const home = { name: 'Home', path: '/' };
+const ecomCrumb = { name: 'E-commerce development', path: ECOM_HUB };
+
+/** E-commerce packages as an OfferCatalog with INR price ranges. */
+export function ecomOfferCatalogLd() {
+  return {
+    '@type': 'Service',
+    name: 'E-commerce website and app development',
+    serviceType: 'E-commerce development',
+    url: absUrl(ECOM_PRICING),
+    provider: { '@id': ORG_ID },
+    areaServed: { '@type': 'Country', name: 'India' },
+    hasOfferCatalog: {
+      '@type': 'OfferCatalog',
+      name: 'E-commerce development packages',
+      itemListElement: ecomPackages.map((p) => ({
+        '@type': 'Offer',
+        name: p.name,
+        description: p.includes.join('; '),
+        priceCurrency: 'INR',
+        priceSpecification: { '@type': 'PriceSpecification', priceCurrency: 'INR', minPrice: p.priceFrom, ...(p.priceTo ? { maxPrice: p.priceTo } : {}) },
+        seller: { '@id': ORG_ID },
+      })),
+    },
+  };
+}
+
+function caseStudyLd(c, path) {
+  return {
+    '@type': 'Article',
+    headline: `${c.client}: e-commerce case study`,
+    description: c.summary,
+    image: c.images.map((i) => absUrl(i.src)),
+    datePublished: '2026-12-18',
+    mainEntityOfPage: absUrl(path),
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    about: { '@type': 'WebSite', name: c.client, url: c.url },
+    inLanguage: 'en-IN',
+  };
+}
+
+function ecommerceRoutes() {
+  return [
+    ...solutionPages.map((p) => ({
+      path: p.path,
+      title: `${p.title} | ${company.brandName}`,
+      description: p.metaDescription,
+      priority: 0.9,
+      ld: graph(
+        organizationLd(),
+        breadcrumbLd(p.path === ECOM_HUB ? [home, ecomCrumb] : [home, ecomCrumb, { name: p.name, path: p.path }]),
+        serviceLd({ name: p.name, serviceType: 'E-commerce development', description: p.metaDescription, path: p.path, areaServed: p.areaServed }),
+        faqLd(p.faqs),
+      ),
+    })),
+    ...industries.map((i) => ({
+      path: industryPath(i),
+      title: `${i.title} | ${company.brandName}`,
+      description: clipDescription(i.intro),
+      priority: 0.8,
+      ld: graph(
+        organizationLd(),
+        breadcrumbLd([home, ecomCrumb, { name: `E-commerce for ${i.name.toLowerCase()}`, path: industryPath(i) }]),
+        serviceLd({ name: `E-commerce development for ${i.name.toLowerCase()}`, serviceType: 'E-commerce development', description: clipDescription(i.intro), path: industryPath(i) }),
+        faqLd(i.faqs),
+      ),
+    })),
+    {
+      path: ECOM_PRICING,
+      title: `E-commerce Website Development Pricing in India – Packages & Running Costs | ${company.brandName}`,
+      description: 'E-commerce development packages from ₹30,000: basic, standard, with ERP, website + Android/iOS app and enterprise. Domain, hosting and gateway costs explained.',
+      priority: 0.9,
+      ld: graph(organizationLd(), breadcrumbLd([home, ecomCrumb, { name: 'Pricing', path: ECOM_PRICING }]), ecomOfferCatalogLd()),
+    },
+    {
+      path: ECOM_PORTFOLIO,
+      title: `E-commerce Portfolio – Live Stores We Built | ${company.brandName}`,
+      description: 'Live e-commerce stores built by NEXUSSOFTLAB: Redlook Women’s Wear (handloom sarees) and Farm Fresh / Dhulagarh Sabzi Mandi (fruits and vegetables).',
+      priority: 0.7,
+    },
+    ...ecomCaseStudies.map((c) => ({
+      path: `${ECOM_PORTFOLIO}/${c.slug}`,
+      title: `${c.client} – E-commerce Case Study | ${company.brandName}`,
+      description: clipDescription(c.summary),
+      priority: 0.7,
+      ogType: 'article',
+      ld: graph(organizationLd(), breadcrumbLd([home, ecomCrumb, { name: 'Projects', path: ECOM_PORTFOLIO }, { name: c.client, path: `${ECOM_PORTFOLIO}/${c.slug}` }]), caseStudyLd(c, `${ECOM_PORTFOLIO}/${c.slug}`)),
+    })),
+  ];
+}
 
 /**
  * Every indexable static route with its metadata. API-backed routes (blog
@@ -216,10 +307,11 @@ export function staticRoutes() {
         faqLd(l.faqs),
       ),
     })),
+    ...ecommerceRoutes(),
     {
       path: '/guides',
       title: `Software Buying Guides for Indian Businesses | ${company.brandName}`,
-      description: 'Honest guides on custom software cost in India, custom vs ready-made software, custom ERP vs Zoho vs Odoo, and affordable software for small businesses.',
+      description: 'Honest guides on software and e-commerce costs in India, custom vs ready-made software, Shopify alternatives, shopping app costs and starting an online store with low investment.',
       priority: 0.7,
     },
     ...guides.map((g) => ({

@@ -4,6 +4,7 @@ import { Zap, Mail, Phone, MapPin, Briefcase, Check, Camera, PlayCircle, Users }
 import { company } from '../data/company.js';
 import { serviceCategories } from '../data/services.js';
 import { locations as cityPages } from '../data/locations.js';
+import { ecomLocations } from '../data/ecommerce.js';
 import { track } from '../lib/tracking.js';
 import { api } from '../lib/api.js';
 import { useTheme } from '../context/ThemeContext.jsx';
@@ -62,6 +63,13 @@ export default function Footer() {
           <ul>
             {serviceCategories.map((c) => <li key={c.slug}><Link to={`/services/${c.slug}`}>{c.name}</Link></li>)}
             <li><Link to="/products">Ready-made Products</Link></li>
+          </ul>
+          <h4 className="footer__title" style={{ marginTop: '1.25rem' }}>E-commerce</h4>
+          <ul>
+            <li><Link to="/affordable-ecommerce-development">Affordable E-commerce Development</Link></li>
+            <li><Link to="/ecommerce-pricing">E-commerce Pricing</Link></li>
+            <li><Link to="/ecommerce-portfolio">E-commerce Projects</Link></li>
+            {ecomLocations.map((l) => <li key={l.path}><Link to={l.path}>E-commerce in {l.city}</Link></li>)}
           </ul>
           <h4 className="footer__title" style={{ marginTop: '1.25rem' }}>Locations</h4>
           <ul>

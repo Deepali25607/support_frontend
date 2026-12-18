@@ -28,6 +28,10 @@ import {
 import { serviceCategories } from '../src/data/services.js';
 import { locations } from '../src/data/locations.js';
 import { guides } from '../src/data/guides.js';
+import {
+  solutionPages, industries, industryPath, ecomCaseStudies, ecomPackages, ecomCosts, ecomPricingNotes,
+  ecomFeatures, featureByKey, integratedPlatform, ECOM_HUB, ECOM_PRICING, ECOM_PORTFOLIO,
+} from '../src/data/ecommerce.js';
 import { packages, pricingNotes, packagePriceLabel } from '../src/data/packages.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -223,7 +227,7 @@ function docRoutes() {
 // Page body + head
 // ---------------------------------------------------------------------------
 const siteNav = `<nav aria-label="Site">${[
-  ['/', 'Home'], ['/services', 'Services'], ['/pricing', 'Pricing'], ['/guides', 'Guides'],
+  ['/', 'Home'], ['/services', 'Services'], [ECOM_HUB, 'E-commerce development'], [ECOM_PRICING, 'E-commerce pricing'], ['/pricing', 'Pricing'], ['/guides', 'Guides'],
   ...locations.map((l) => [l.path, `Software company in ${l.city}`]),
   ['/products', 'Products'], ['/blog', 'Blog'], ['/about', 'About'], ['/contact', 'Contact'],
 ].map(([h, t]) => a(h, t)).join(' · ')}</nav>`;
@@ -235,6 +239,52 @@ const contactLine = () => {
   return `<p>${bits.length ? `${bits.join(' · ')} · ` : ''}${a('/contact', 'Request a free consultation')}</p>`;
 };
 
+// ---- e-commerce page bodies (mirror pages/Ecommerce.jsx) ----
+const ecomPkgList = () => ecomPackages.map((k) => `<h3>${esc(k.name)}</h3><p>${esc(k.for)} · ${esc(packagePriceLabel(k))} · ${esc(k.timeline)}</p>${ul(k.includes)}`).join('');
+const ecomFeatureList = (keys) => `<ul>${(keys ? keys.map((k) => featureByKey[k]) : ecomFeatures).map((f) => `<li><strong>${esc(f.name)}</strong>: ${esc(f.text)} (${f.status === 'live' ? 'running in our live stores' : 'built to order'})</li>`).join('')}</ul>`;
+const ecomCaseLinks = () => `<ul>${ecomCaseStudies.map((c) => `<li>${a(`${ECOM_PORTFOLIO}/${c.slug}`, c.client)}: ${esc(c.summary)}</li>`).join('')}</ul>`;
+const ecomIndex = () => `<h2>E-commerce by industry</h2><ul>${industries.map((i) => `<li>${a(industryPath(i), `E-commerce for ${i.name.toLowerCase()}`)}</li>`).join('')}</ul>
+  <h2>E-commerce solutions and locations</h2><ul>${solutionPages.map((p) => `<li>${a(p.path, p.name)}</li>`).join('')}</ul>`;
+const img = (i) => `<img src="${i.src}" alt="${esc(i.alt)}" width="${i.w}" height="${i.h}" loading="lazy" />`;
+
+function ecomBody(p) {
+  const sol = solutionPages.find((x) => x.path === p);
+  if (sol) {
+    return `<h1>${esc(sol.h1)}</h1><p>${esc(sol.intro)}</p>
+      ${sol.areaServed ? `<p><strong>Areas we serve:</strong> ${esc(sol.areaServed.join(', '))}. We work remotely by phone, WhatsApp and video call.</p>` : ''}
+      <h2>${esc(sol.blocksHeading)}</h2>${sol.blocks.map((b) => `<h3>${esc(b.title)}</h3><p>${esc(b.text)}</p>`).join('')}
+      <h2>One platform: website, store, billing, stock and orders</h2><ol>${integratedPlatform.map((x) => `<li><strong>${esc(x.name)}</strong>: ${esc(x.text)}</li>`).join('')}</ol>
+      <h2>Features</h2>${ecomFeatureList(sol.featureKeys)}
+      <h2>Pricing</h2>${ecomPkgList()}<p>${a(ECOM_PRICING, 'Full e-commerce pricing and running costs')}</p>
+      <h2>Live e-commerce projects</h2>${ecomCaseLinks()}${faqs(sol.faqs)}${ecomIndex()}`;
+  }
+  const ind = industries.find((i) => industryPath(i) === p);
+  if (ind) {
+    const pkg = ecomPackages.find((k) => k.id === ind.pkg);
+    return `<h1>${esc(ind.title.split(' – ')[0])}</h1><p>${esc(ind.intro)}</p>
+      <h2>Challenges</h2>${ul(ind.challenges)}<h2>How we solve them</h2>${ul(ind.solutions)}
+      <h2>Store features</h2>${ecomFeatureList(ind.features)}
+      <h2>Pricing</h2><p>Suggested starting package: ${esc(pkg.name)} (${esc(packagePriceLabel(pkg))}, ${esc(pkg.timeline)}). ${a(ECOM_PRICING, 'Compare all packages')}</p>
+      <h2>Live e-commerce projects</h2>${ecomCaseLinks()}${faqs(ind.faqs)}${ecomIndex()}`;
+  }
+  if (p === ECOM_PRICING) {
+    return `<h1>Affordable e-commerce development pricing</h1>${ecomPkgList()}<h2>How our pricing works</h2>${ul(ecomPricingNotes)}<h2>Running costs after launch</h2>${table(ecomCosts)}${ecomIndex()}`;
+  }
+  if (p === ECOM_PORTFOLIO) {
+    return `<h1>Live e-commerce stores we have built</h1>${ecomCaseStudies.map((c) => `<h2>${a(`${ECOM_PORTFOLIO}/${c.slug}`, c.client)}</h2>${img(c.images[0])}<p>${esc(c.summary)}</p>`).join('')}`;
+  }
+  const c = ecomCaseStudies.find((x) => `${ECOM_PORTFOLIO}/${x.slug}` === p);
+  if (c) {
+    return `<article><h1>${esc(c.client)}: e-commerce case study</h1><p>${esc(c.industry)}</p><p><strong>Summary:</strong> ${esc(c.summary)}</p>
+      <p><a href="${c.url}" rel="noopener">Visit the live store</a></p>${c.images.map(img).join('')}
+      <h2>Business requirements</h2>${ul(c.requirements)}<h2>Challenges</h2>${ul(c.challenges)}
+      <h2>Our customised solution</h2><p>${esc(c.solution)}</p>
+      <h2>Application features</h2>${ecomFeatureList(c.features)}<h2>Technology</h2>${ul(c.tech)}
+      <h2>What the business gets</h2>${ul(c.benefits)}</article>`;
+  }
+  return null;
+}
+
 function body(route) {
   const p = route.path;
   const svc = serviceCategories.find((s) => `/services/${s.slug}` === p);
@@ -242,12 +292,16 @@ function body(route) {
   const guide = guides.find((g) => `/guides/${g.slug}` === p);
   let main;
 
+  const ecom = ecomBody(p);
   if (route.html) {
     main = route.html;
+  } else if (ecom) {
+    main = ecom;
   } else if (p === '/') {
     main = `<h1>${esc(company.tagline)}</h1><p>${esc(company.shortDescription)}</p>
       <h2>Services</h2>${serviceCategories.map((s) => `<h3>${a(`/services/${s.slug}`, s.name)}</h3><p>${esc(s.short)}</p>`).join('')}
       <h2>Pricing</h2>${packages.map((k) => `<p><strong>${esc(k.name)}</strong> (${esc(k.for)}): ${esc(packagePriceLabel(k))}, ${esc(k.timeline)}</p>`).join('')}
+      <h2>Start your own online business without heavy investment</h2><p>Affordable custom e-commerce websites and Android shopping apps. ${a(ECOM_HUB, 'E-commerce development')} · ${a(ECOM_PRICING, 'E-commerce pricing')}</p>
       <h2>Locations</h2><ul>${locations.map((l) => `<li>${a(l.path, `Software development company in ${l.city}`)}</li>`).join('')}</ul>
       <h2>Guides</h2><ul>${guides.map((g) => `<li>${a(`/guides/${g.slug}`, g.title)}</li>`).join('')}</ul>`;
   } else if (p === '/services') {
@@ -373,6 +427,16 @@ ${packages.map((k) => `- ${k.name} (${k.for}): ${packagePriceLabel(k)}; ${k.time
 
 ## Locations
 ${locations.map((l) => `- [Software development in ${l.city}](${absUrl(l.path)})`).join('\n')}
+
+## E-commerce development (start your own online business without heavy investment)
+Custom e-commerce websites and Android shopping apps with UPI/COD, OTP login, GST invoices, B2B credit accounts, delivery management and Hindi/Bengali/English screens.
+${ecomPackages.map((k) => `- ${k.name} (${k.for}): ${packagePriceLabel(k)}; ${k.timeline}`).join('\n')}
+- [E-commerce pricing and running costs](${absUrl(ECOM_PRICING)})
+${solutionPages.map((p) => `- [${p.name}](${absUrl(p.path)})`).join('\n')}
+${industries.map((i) => `- [E-commerce for ${i.name.toLowerCase()}](${absUrl(industryPath(i))})`).join('\n')}
+
+## E-commerce case studies (live stores)
+${ecomCaseStudies.map((c) => `- [${c.client}](${absUrl(`${ECOM_PORTFOLIO}/${c.slug}`)}): ${c.summary} Live: ${c.url}`).join('\n')}
 
 ## Guides
 ${guides.map((g) => `- [${g.title}](${absUrl(`/guides/${g.slug}`)}): ${g.summary}`).join('\n')}

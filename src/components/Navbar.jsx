@@ -10,12 +10,13 @@ import './Navbar.css';
 const navLinks = [
   { to: '/', label: 'Home' },
   { to: '/services', label: 'Services' },
+  { to: '/affordable-ecommerce-development', label: 'E-commerce' },
   { to: '/products', label: 'Products', mega: true },
   { to: '/pricing', label: 'Pricing' },
   { to: '/portfolio', label: 'Portfolio' },
   { to: '/guides', label: 'Guides' },
-  { to: '/blog', label: 'Blog' },
-  { to: '/custom', label: 'Custom Build' },
+  { to: '/blog', label: 'Blog', secondary: true },
+  { to: '/custom', label: 'Custom Build', secondary: true },
   { to: '/contact', label: 'Contact' },
 ];
 
@@ -84,7 +85,7 @@ export default function Navbar() {
           {navLinks.map((l) => (
             <div
               key={l.to}
-              className="nav__item"
+              className={`nav__item ${l.secondary ? 'nav__item--secondary' : ''}`}
               onMouseEnter={() => l.mega && setMegaOpen(true)}
               onMouseLeave={() => l.mega && setMegaOpen(false)}
             >
@@ -151,7 +152,7 @@ export default function Navbar() {
           </button>
           {!user ? (
             <>
-              <Link to="/login" className="btn btn--ghost"><LogIn size={14} /> Sign In</Link>
+              <Link to="/login" className="btn btn--ghost nav__signin" aria-label="Sign In"><LogIn size={14} /> <span>Sign In</span></Link>
               <Link to="/demo" className="btn btn--primary">
                 <span>Book Demo</span>
                 <span className="btn__arrow">→</span>

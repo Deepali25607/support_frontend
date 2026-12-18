@@ -9,6 +9,7 @@ import { serviceCategories } from '../data/services.js';
 import { locations } from '../data/locations.js';
 import { guides } from '../data/guides.js';
 import { packages, packagePriceLabel } from '../data/packages.js';
+import { ecomPackages, ecomCaseStudies } from '../data/ecommerce.js';
 import './Marketing.css';
 import { useProducts } from '../context/ProductsContext.jsx';
 import { useSiteContent } from '../context/SiteContentContext.jsx';
@@ -168,6 +169,26 @@ export default function Home() {
                 <span className="mk-card__link">Explore <ArrowRight size={14} /></span>
               </Link>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* E-COMMERCE */}
+      <section className="section">
+        <div className="container">
+          <div className="ecom-banner glass">
+            <div>
+              <span className="eyebrow">// Affordable e-commerce</span>
+              <h2>Start your own online business <span className="gradient-text">without heavy investment</span></h2>
+              <p className="section__lead">Custom e-commerce website and Android app with UPI and COD, GST invoices, B2B credit accounts and Hindi/Bengali screens, from {packagePriceLabel(ecomPackages[0]).split(' – ')[0]}. See the live stores we run before you decide.</p>
+              <div className="mk-hero__ctas">
+                <Link to="/affordable-ecommerce-development" className="btn btn--primary">Explore e-commerce <ArrowRight size={14} /></Link>
+                <Link to="/ecommerce-pricing" className="btn btn--ghost">E-commerce pricing</Link>
+              </div>
+            </div>
+            <Link to={`/ecommerce-portfolio/${ecomCaseStudies[0].slug}`} className="ecom-shot" aria-label={`Case study: ${ecomCaseStudies[0].client}`}>
+              <img src={ecomCaseStudies[0].images[0].src} alt={ecomCaseStudies[0].images[0].alt} width={ecomCaseStudies[0].images[0].w} height={ecomCaseStudies[0].images[0].h} loading="lazy" decoding="async" />
+            </Link>
           </div>
         </div>
       </section>

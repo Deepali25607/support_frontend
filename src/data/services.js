@@ -88,7 +88,7 @@ export const serviceCategories = [
     faqs: [
       {
         q: 'How much does a business website cost?',
-        a: 'A professional business website typically starts around ₹25,000–₹60,000 depending on the number of pages, content writing and integrations. E-commerce stores usually start around ₹60,000 and multi-vendor marketplaces are quoted after scoping.',
+        a: 'A professional business website typically starts around ₹25,000–₹60,000 depending on the number of pages, content writing and integrations. E-commerce stores start around ₹30,000 for a basic store, and multi-vendor marketplaces are quoted after scoping.',
       },
       {
         q: 'Do you provide domain, hosting and SSL?',

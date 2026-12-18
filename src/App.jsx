@@ -7,6 +7,7 @@ import { ProductsProvider } from './context/ProductsContext.jsx';
 import Layout from './components/Layout.jsx';
 import ProtectedRoute from './components/ProtectedRoute.jsx';
 import { locations } from './data/locations.js';
+import { solutionPages } from './data/ecommerce.js';
 
 // Public pages — eager (small + needed on landing)
 import Home from './pages/Home.jsx';
@@ -29,6 +30,12 @@ const Docs = lazy(() => import('./pages/Docs.jsx'));
 const Services = lazy(() => import('./pages/Services.jsx'));
 const Guides = lazy(() => import('./pages/Guides.jsx'));
 const LocationPage = lazy(() => import('./pages/LocationPage.jsx'));
+const ecom = () => import('./pages/Ecommerce.jsx');
+const EcomSolution = lazy(() => ecom().then((m) => ({ default: m.EcomSolution })));
+const EcomIndustry = lazy(() => ecom().then((m) => ({ default: m.EcomIndustry })));
+const EcomPortfolio = lazy(() => ecom().then((m) => ({ default: m.EcomPortfolio })));
+const EcomCaseStudy = lazy(() => ecom().then((m) => ({ default: m.EcomCaseStudy })));
+const EcomPricing = lazy(() => ecom().then((m) => ({ default: m.EcomPricing })));
 const Privacy = lazy(() => import('./pages/Privacy.jsx'));
 const DocsArticle = lazy(() => import('./pages/DocsArticle.jsx'));
 
@@ -98,6 +105,13 @@ export default function App() {
                 <Route path="guides" element={<Guides />} />
                 <Route path="guides/:slug" element={<Guides />} />
                 <Route path="privacy" element={<Privacy />} />
+                {solutionPages.map((p) => (
+                  <Route key={p.path} path={p.path.slice(1)} element={<EcomSolution />} />
+                ))}
+                <Route path="ecommerce-for/:slug" element={<EcomIndustry />} />
+                <Route path="ecommerce-portfolio" element={<EcomPortfolio />} />
+                <Route path="ecommerce-portfolio/:slug" element={<EcomCaseStudy />} />
+                <Route path="ecommerce-pricing" element={<EcomPricing />} />
                 {locations.map((l) => (
                   <Route key={l.slug} path={l.path.slice(1)} element={<LocationPage slug={l.slug} />} />
                 ))}

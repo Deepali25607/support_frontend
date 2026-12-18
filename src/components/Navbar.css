@@ -45,8 +45,12 @@
   font-size: 0.92rem; font-weight: 500;
   color: var(--text-1);
   border-radius: 999px;
+  white-space: nowrap;
   transition: color 0.2s var(--ease-out-expo);
 }
+/* Blog and Custom Build stay in the footer and mobile menu; hidden here when space is short. */
+@media (max-width: 1440px) { .nav__item--secondary { display: none; } }
+@media (max-width: 1200px) { .nav__link { padding: 0.55rem 0.6rem; } }
 .nav__link:hover { color: var(--text-0); text-shadow: none; }
 .nav__link.is-active { color: var(--text-0); }
 .nav__link-glow {
@@ -245,4 +249,18 @@
 
 @media (max-width: 520px) {
   .brand__sub { display: none; }
+}
+
+/* Keep the right-hand actions on one line on laptop widths. */
+.nav__cta .btn { white-space: nowrap; }
+@media (max-width: 1440px) {
+  .nav__inner { gap: 1rem; }
+  .nav__search span, .nav__search kbd { display: none; }
+}
+@media (max-width: 1200px) {
+  .nav__links { gap: 0; }
+  .nav__signin span { display: none; }
+}
+@media (max-width: 1060px) {
+  .nav__link { padding: 0.5rem 0.45rem; font-size: 0.86rem; }
 }

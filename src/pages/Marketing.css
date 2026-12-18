@@ -1,6 +1,6 @@
 /* Shared styles for services, location, guide and pricing-package sections. */
 
-.mk-hero { padding: 4.5rem 0 2rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: start; }
+.mk-hero { padding-top: 4.5rem; padding-bottom: 2rem; display: grid; grid-template-columns: 1.25fr 1fr; gap: 2.5rem; align-items: start; }
 .mk-hero h1 { margin: 1rem 0; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; }
 .mk-hero__lead { font-size: 1.08rem; color: var(--text-1); }
 .mk-hero__ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
@@ -84,3 +84,25 @@
   .pkg-grid { grid-template-columns: 1fr; }
 }
 @media (max-width: 560px) { .lead-form__row { grid-template-columns: 1fr; } }
+
+/* ---- E-commerce pages ---- */
+.ecom-shot { margin: 0; padding: 0.6rem; border-radius: 16px; }
+.ecom-shot img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.ecom-shot figcaption { font-size: 0.85rem; color: var(--text-2); padding: 0.6rem 0.2rem 0.1rem; }
+.ecom-shots { display: grid; grid-template-columns: 2.4fr 1fr; gap: 1rem; align-items: start; margin: 1.5rem 0; }
+.ecom-areas { font-size: 0.92rem; margin-top: 1rem; }
+.ecom-platform { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 0.9rem; counter-reset: pl; }
+.ecom-platform li { counter-increment: pl; padding: 1.1rem 1.2rem; border-radius: 14px; display: grid; gap: 0.35rem; }
+.ecom-platform li::before { content: counter(pl); font-family: var(--font-mono); color: var(--neon-cyan); font-size: 0.85rem; }
+.ecom-platform span { color: var(--text-1); font-size: 0.92rem; }
+.ecom-tag { margin-top: auto; align-self: flex-start; font-size: 0.75rem; font-family: var(--font-mono); padding: 0.2rem 0.55rem; border-radius: 999px; border: 1px solid var(--text-2); color: var(--text-2); }
+.ecom-tag.is-live { border-color: var(--neon-cyan); color: var(--neon-cyan); }
+.ecom-case img { width: 100%; height: auto; border-radius: 10px; aspect-ratio: 1366 / 820; object-fit: cover; }
+.ecom-links { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 2rem; }
+.ecom-links ul { padding-left: 1.1rem; margin: 0.6rem 0 0; display: grid; gap: 0.35rem; }
+.ecom-list { padding-left: 1.1rem; display: grid; gap: 0.6rem; color: var(--text-1); }
+.ecom-list--check { list-style: none; padding-left: 0; }
+.ecom-list--check li { display: flex; gap: 0.5rem; align-items: flex-start; }
+.ecom-list--check svg { flex: none; margin-top: 0.25rem; color: var(--neon-cyan); }
+.ecom-banner { padding: 2.2rem; border-radius: 20px; display: grid; grid-template-columns: 1.4fr 1fr; gap: 2rem; align-items: center; }
+@media (max-width: 860px) { .ecom-shots, .ecom-banner { grid-template-columns: 1fr; } }

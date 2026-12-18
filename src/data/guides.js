@@ -20,7 +20,7 @@ export const guides = [
           head: ['Project type', 'Typical range (INR)', 'Typical timeline'],
           rows: [
             ['Business website (5–10 pages)', '₹25,000 – ₹60,000', '2 – 4 weeks'],
-            ['E-commerce store', '₹60,000 – ₹2,50,000', '4 – 8 weeks'],
+            ['E-commerce store', '₹30,000 – ₹2,50,000', '3 – 8 weeks'],
             ['Single-module software (billing, inventory, fees)', '₹25,000 – ₹1,50,000', '2 – 6 weeks'],
             ['Multi-module ERP or CRM', '₹1,50,000 – ₹6,00,000', '6 – 14 weeks'],
             ['Cross-platform mobile app with admin panel', '₹1,50,000 – ₹5,00,000', '6 – 12 weeks'],
@@ -244,6 +244,184 @@ export const guides = [
     faqs: [
       { q: 'What software does every small business in India need?', a: 'At minimum: GST-compliant billing with stock, a customer/credit ledger, and WhatsApp Business. A website and Google Business Profile come next for visibility.' },
       { q: 'Can a small business afford custom software?', a: 'Yes, if you start small. A single-module tool typically costs ₹25,000–₹1,50,000 and can be extended later.' },
+    ],
+  },
+  {
+    slug: 'ecommerce-website-cost-india',
+    title: 'How Much Does an E-commerce Website Cost in India? (2027 Guide)',
+    metaDescription:
+      'E-commerce website cost in India: store, B2B portal and marketplace price ranges, plus the domain, hosting, gateway and maintenance costs most quotes leave out.',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    summary:
+      'A custom e-commerce website in India typically costs ₹30,000–₹60,000 for a basic store, ₹60,000–₹1,50,000 for a standard store with coupons, GST invoices and delivery slots, and ₹1,50,000–₹3,50,000 with B2B credit and ERP features. Multi-vendor marketplaces usually start above ₹4,00,000. On top of that, budget for your domain (around ₹500–₹1,500 a year), hosting (often ₹500–₹3,000 a month for a small store), payment-gateway fees on every online payment, and optional maintenance.',
+    sections: [
+      {
+        h: 'E-commerce website price ranges in India',
+        table: {
+          head: ['Type of store', 'Typical one-time cost (INR)', 'Typical timeline'],
+          rows: [
+            ['Basic store (catalogue, cart, UPI/COD, order dashboard)', '₹30,000 – ₹60,000', '3 – 4 weeks'],
+            ['Standard store (variants, coupons, GST invoices, delivery slots, reports)', '₹60,000 – ₹1,50,000', '4 – 8 weeks'],
+            ['Store + B2B credit, inventory and accounting', '₹1,50,000 – ₹3,50,000', '8 – 12 weeks'],
+            ['Store + Android (and iOS) app', '₹1,00,000 – ₹4,00,000', '6 – 12 weeks'],
+            ['Multi-vendor marketplace or multi-branch platform', '₹4,00,000+', 'Scoped after discovery'],
+          ],
+        },
+        p: ['These are the ranges NEXUSSOFTLAB quotes, and they are broadly in line with small and mid-sized Indian development companies. Freelancers can be cheaper for very simple stores. Large agencies usually charge more for the same scope.'],
+      },
+      {
+        h: 'Running costs to budget for',
+        list: [
+          'Domain name: around ₹500–₹1,500 a year for .in or .com (renewals can cost more than the first year).',
+          'Hosting, database and backups: often ₹500–₹3,000 a month for a small store, rising with traffic and product photos.',
+          'Payment gateway: a percentage of each online payment, set by the gateway (check the provider\u2019s current pricing). Cash-on-delivery orders have no gateway fee.',
+          'OTP SMS: a small charge per message from the SMS provider.',
+          'App stores: US$25 one-time for Google Play, and US$99 a year for Apple if you want an iPhone app.',
+          'Maintenance: typically 15–20% of the build cost per year, or a monthly support plan.',
+        ],
+      },
+      {
+        h: 'What makes an e-commerce website cost more',
+        list: [
+          'B2B features such as credit limits, wholesale price lists and GSTIN invoices.',
+          'Number of products and variants to set up and import.',
+          'Integrations: courier APIs, WhatsApp Business API, accounting software.',
+          'Mobile apps in addition to the website.',
+          'Multiple sellers (a marketplace) instead of a single store.',
+        ],
+      },
+      {
+        h: 'How to keep the cost down',
+        list: [
+          'Launch with your best-selling products rather than the full catalogue.',
+          'Start with a website; add an app when you have repeat customers.',
+          'Choose a developer who reuses proven store modules instead of building from scratch.',
+          'Get a fixed written quote with milestone payments, and make sure you own the domain and data.',
+        ],
+      },
+    ],
+    faqs: [
+      { q: 'What is the cheapest way to get an e-commerce website in India?', a: 'For a handful of products, a subscription store builder or a social-commerce tool is the cheapest way to start. For a store you own, with UPI, COD and GST invoices on your own domain, a basic custom store typically costs ₹30,000–₹60,000 plus running costs.' },
+      { q: 'Are there monthly charges after the website is built?', a: 'Yes. Hosting, your domain renewal, payment-gateway fees and, if you choose it, a maintenance plan. A good quote lists these separately from the development cost.' },
+      { q: 'How long does it take to build an e-commerce website?', a: 'Typically 3–4 weeks for a basic store and 4–8 weeks for a standard store, once product photos and prices are ready.' },
+    ],
+  },
+  {
+    slug: 'android-shopping-app-cost-india',
+    title: 'What Does an Android Shopping App Cost in India?',
+    metaDescription:
+      'Android shopping app development cost in India, what drives it, Play Store fees, and how to save by building the app and website from one codebase.',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    summary:
+      'An Android shopping app with an admin dashboard typically costs ₹1,00,000–₹4,00,000 in India when it is built together with the store website, depending on features. Building the app from the same codebase as the website is the biggest saving, because products, orders and customers are managed once. Google Play charges a one-time US$25 developer registration fee.',
+    sections: [
+      {
+        h: 'Typical cost by approach',
+        table: {
+          head: ['Approach', 'Typical cost (INR)', 'Notes'],
+          rows: [
+            ['App built from your store\u2019s codebase (hybrid)', '₹1,00,000 – ₹4,00,000 with the website', 'One backend and admin; iOS can follow from the same code'],
+            ['Separate native Android app', 'Usually higher', 'Separate code to build and maintain'],
+            ['App-builder subscription', 'Monthly fee', 'Quick to start, with limited customisation; fees continue'],
+          ],
+        },
+      },
+      {
+        h: 'What drives the cost',
+        list: ['Features: OTP login, cart, UPI/COD, order tracking, returns, coupons.', 'B2B features such as credit limits and business invoices.', 'Languages: Hindi, Bengali and English screens.', 'Publishing and store listing work, plus updates for new Android versions.'],
+      },
+      {
+        h: 'Do you need an app at all?',
+        p: ['Start with a mobile-friendly website, because Google search and shared WhatsApp links lead there. An app pays off when customers order repeatedly, for example groceries, vegetables, daily needs or B2B reorders. Before Play Store publication, an app can also be shared as a direct APK download.'],
+      },
+    ],
+    faqs: [
+      { q: 'How much does it cost to publish an app on Google Play?', a: 'Google Play charges a one-time US$25 registration fee for a developer account. The app should be published under your business\u2019s own account.' },
+      { q: 'Can the same app work on iPhone?', a: 'Yes, if it is built as a hybrid app. iPhone publishing needs an Apple Developer Program membership (US$99 a year) and Apple\u2019s review.' },
+    ],
+  },
+  {
+    slug: 'start-online-store-low-investment',
+    title: 'How to Start an Online Store in India With Minimum Investment',
+    metaDescription:
+      'A practical plan to take your shop online with minimum investment: what to launch first, real costs, payments, delivery and how to get your first online orders.',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    summary:
+      'Start with the customers and products you already have. Put your 20–50 best-selling products online with good photos, accept UPI and cash on delivery, deliver within an area you already cover, and announce the store to existing customers on WhatsApp and your Google Business Profile. A basic custom store costs about ₹30,000–₹60,000 plus small running costs. Add an app, coupons or B2B ordering only after orders start coming in.',
+    sections: [
+      {
+        h: 'Step-by-step plan',
+        list: [
+          'Choose your first products: best-sellers with steady stock.',
+          'Take clear photos against a plain background, and write the size, material and price.',
+          'Decide your delivery area, delivery charge and whether you will offer COD.',
+          'Register a domain in your own name and set up UPI payments through a payment gateway.',
+          'Launch to existing customers on WhatsApp, at the counter (a QR code) and on your Google Business Profile.',
+          'Review the sales report every week and add products that customers ask for.',
+        ],
+      },
+      {
+        h: 'Minimum budget',
+        table: {
+          head: ['Item', 'Approximate cost'],
+          rows: [
+            ['Basic custom store (one-time)', '₹30,000 – ₹60,000'],
+            ['Domain', '₹500 – ₹1,500 per year'],
+            ['Hosting', '₹500 – ₹3,000 per month for a small store'],
+            ['Payment gateway', 'A percentage of each online payment'],
+          ],
+        },
+      },
+      {
+        h: 'Mistakes that waste money',
+        list: ['Building an app before the website has any orders.', 'Uploading the whole shop with poor photos.', 'Running paid ads before existing customers have been told about the store.', 'Letting a vendor register the domain in their own name.'],
+      },
+    ],
+    faqs: [
+      { q: 'How can I convert my physical shop into an online business?', a: 'Put your best-sellers online, set your delivery area and payment options (UPI and COD), tell existing customers on WhatsApp and Google Business Profile, then grow using sales data. Your shop becomes your warehouse and pickup point.' },
+      { q: 'Can I start an online store without a big investment?', a: 'Yes. A basic store with UPI and COD on your own domain, launched to existing customers, keeps the first investment to roughly ₹30,000–₹60,000 plus small monthly running costs.' },
+    ],
+  },
+  {
+    slug: 'shopify-alternative-india',
+    title: 'Affordable Shopify Alternative in India: Custom Store vs Subscription Platforms',
+    metaDescription:
+      'Is custom e-commerce better than Shopify or other subscription platforms for Indian small businesses? A fair comparison of cost, B2B, GST, languages and ownership.',
+    published: '2026-12-18',
+    updated: '2026-12-18',
+    summary:
+      'Subscription platforms such as Shopify are a good choice when you want to start quickly, your catalogue is simple and you sell retail only. A custom e-commerce store is usually the better-value alternative for Indian businesses that need B2B credit and GSTIN invoices, Hindi or Bengali screens, local delivery rules, accounting or inventory integration, or no recurring platform and app fees. Compare the total cost over three years, not just the first month.',
+    sections: [
+      {
+        h: 'Side-by-side comparison',
+        table: {
+          head: ['Factor', 'Subscription platform', 'Custom store'],
+          rows: [
+            ['Upfront cost', 'Low', 'One-time development cost'],
+            ['Recurring cost', 'Monthly plan + paid apps/themes (check the vendor\u2019s current pricing)', 'Hosting at cost + optional maintenance'],
+            ['Time to launch', 'Days', 'Weeks'],
+            ['B2B credit limits and ledger', 'Usually needs apps or a higher plan', 'Built in to your workflow'],
+            ['Regional languages', 'Depends on theme and apps', 'Built as required (e.g. Hindi, Bengali)'],
+            ['Accounting & inventory integration', 'Through third-party apps', 'Built to your process'],
+            ['Ownership', 'Platform account and rules', 'Your domain, data and delivered code'],
+          ],
+        },
+      },
+      {
+        h: 'When a subscription platform is the right choice',
+        list: ['You are testing an idea with a few products.', 'Retail only, with no credit customers.', 'You need to be live this week.'],
+      },
+      {
+        h: 'When a custom store is the better alternative',
+        list: ['You sell to businesses on credit and need GSTIN invoices.', 'Your customers prefer Hindi or Bengali.', 'Your monthly platform and app fees are rising.', 'You want the store connected to your stock and accounts.'],
+      },
+    ],
+    faqs: [
+      { q: 'Which is the best affordable Shopify alternative for small businesses in India?', a: 'It depends on your needs. For quick retail stores, other subscription builders and open-source options such as WooCommerce are alternatives. For businesses needing B2B credit, regional languages and accounting integration, a custom store from a local developer is often better value over a few years.' },
+      { q: 'Is custom e-commerce software better than subscription-based platforms?', a: 'It is better when your requirements are specific (B2B, languages, accounting, delivery rules) or recurring fees are high. It is not better for a quick, simple retail launch, which a subscription platform handles well.' },
     ],
   },
 ];
